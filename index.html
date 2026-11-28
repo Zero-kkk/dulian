@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>读练 · 读完一本，考自己一遍</title>
-<meta name="description" content="上传书的 PDF 或 EPUB，或者只输入书名，AI 出选择题和主观题。选择题百分制，主观题按得分点批改，错题留在错题本里重做。">
+<meta name="description" content="上传 PDF/EPUB 或只输书名出题，也可以让 AI 规划技巧学习路径和主题书单。选择题百分制，主观题按得分点批改，错题重做。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="读练 · 读完一本，考自己一遍">
-<meta property="og:description" content="上传 PDF/EPUB，或者只输书名，AI 出选择题和主观题。选择题百分制，主观题朱批，错题本重做。">
+<meta property="og:description" content="上传 PDF/EPUB、只输书名，或让 AI 规划技巧路径和主题书单。选择题百分制，主观题朱批，错题本重做。">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#EFE9DB">
@@ -234,6 +234,81 @@ button,input,textarea,select{font-family:inherit}
   .tf-foot .btn{width:100%}
   .entry-seg{width:100%}
   .entry-seg button{flex:1}
+}
+
+/* ---------- read planning ---------- */
+.plan-entry{
+  max-width:740px;margin:30px auto 0;padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:6px}
+.plan-title{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.04em}
+.plan-sub{font-family:var(--sans);font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+.plan-rows{border-top:1px solid var(--line-2)}
+.plan-row{
+  display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:baseline;
+  width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line-2);
+  padding:15px 4px;cursor:pointer;transition:background .16s;touch-action:manipulation;
+}
+.plan-row:hover{background:rgba(255,255,255,.34)}
+.plan-row:active{background:#F6F1E6}
+@media (hover:hover) and (pointer:fine){
+  .plan-row:hover .plan-row-title{color:var(--accent);border-color:rgba(47,74,92,.5)}
+}
+.plan-row-title{font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:1px;width:fit-content;transition:color .15s,border-color .15s}
+.plan-row-desc{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.plan-note{font-family:var(--sans);font-size:11.5px;line-height:1.75;color:var(--ink-3);margin-top:18px;padding-top:12px;border-top:1px solid var(--line-2)}
+.form-msg{margin-top:14px;padding:10px 12px;border-left:2px solid var(--seal);background:var(--seal-soft);border-radius:0 3px 3px 0;font-family:var(--sans);font-size:12.5px;line-height:1.7;color:#7A3023}
+.form-msg[data-kind="ok"]{border-left-color:var(--ok);background:var(--ok-soft);color:#2F4A36}
+#skill-form .field:first-child,#theme-form .field:first-child{margin-top:22px}
+.form-grid .field{margin-top:22px}
+.plan-lede{font-size:16px;line-height:1.95;color:var(--ink-2);max-width:36em;margin-top:24px}
+.plan-section{margin-top:30px}
+.plan-section h3{font-size:16.5px;font-weight:600;line-height:1.5;margin-bottom:10px}
+.plan-section h3 .sub{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink-3);letter-spacing:.04em;margin-left:8px}
+.prereq-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line-2)}
+.prereq-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;padding:12px 2px;border-bottom:1px solid var(--line-2)}
+.prereq-need{font-size:14.5px;line-height:1.75}
+.prereq-where{font-family:var(--sans);font-size:11.5px;line-height:1.7;color:var(--ink-3)}
+.prereq-why{font-family:var(--sans);font-size:11.5px;line-height:1.7;color:var(--ink-2)}
+.path-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line-2)}
+.path-step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:18px 2px 16px;border-bottom:1px solid var(--line-2)}
+.step-num{font-size:25px;line-height:1.2;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.step-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.step-part{font-size:16px;font-weight:600;line-height:1.55}
+.step-tags{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.tag{border:1px solid var(--line);border-radius:2px;padding:1px 7px 2px;font-family:var(--sans);font-size:10.5px;letter-spacing:.05em;color:var(--ink-2);background:transparent}
+.step-why{font-size:14px;line-height:1.85;color:var(--ink-2);margin-top:6px}
+.step-focus{font-size:13.5px;line-height:1.8;color:var(--ink);margin-top:4px}
+.step-focus span{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;color:var(--seal);margin-right:6px}
+.plain-list{margin:0;padding-left:1.1em;font-size:14px;line-height:1.9;color:var(--ink-2)}
+.plain-list li{margin-bottom:3px}
+.plan-warning{font-family:var(--sans);font-size:11.5px;line-height:1.75;color:var(--ink-3);margin-top:30px;padding-top:12px;border-top:1px solid var(--line-2)}
+.plan-warning b{font-weight:600;color:var(--ink-2)}
+.book-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line-2)}
+.book-item{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:20px 2px 22px;border-bottom:1px solid var(--line-2)}
+.book-num{font-size:25px;line-height:1.2;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.book-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.book-title{font-size:17px;font-weight:600;line-height:1.5}
+.book-role{border-color:rgba(47,74,92,.35);color:var(--accent)}
+.book-author{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:3px}
+.book-why{font-size:14.5px;line-height:1.85;color:var(--ink-2);margin-top:9px}
+.book-rel{font-size:13px;line-height:1.8;color:var(--ink-3);margin-top:5px;padding-left:10px;border-left:1px solid var(--line)}
+.book-parts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.book-parts h5{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink-3);margin-bottom:5px}
+.book-parts h5.key{color:var(--accent)}
+.book-parts ul{margin:0;padding-left:1.05em;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.book-cta{font-family:var(--sans);font-size:12px;margin-top:12px;display:inline-block}
+.book-time{font-family:var(--sans);font-size:11px;color:var(--ink-3)}
+@media (max-width:720px){
+  .plan-row{grid-template-columns:1fr;gap:3px;padding:13px 2px}
+  .form-grid{grid-template-columns:1fr}
+  .prereq-list li{grid-template-columns:1fr;gap:3px}
+  .path-step,.book-item{grid-template-columns:34px minmax(0,1fr);gap:8px}
+  .step-num,.book-num{font-size:21px}
+  .book-parts{grid-template-columns:1fr;gap:10px}
+  .step-head{gap:6px}
 }
 
 /* ---------- generic sheet interiors ---------- */
@@ -682,6 +757,23 @@ dialog::backdrop{background:rgba(32,26,18,.44)}
           <div class="collector-seal" aria-hidden="true"><span>读练</span></div>
         </div>
 
+        <div class="plan-entry">
+          <div class="plan-head">
+            <span class="plan-title">读前规划</span>
+            <span class="plan-sub">不急着从头读到尾</span>
+          </div>
+          <div class="plan-rows">
+            <button class="plan-row" id="btn-plan-skill" type="button">
+              <span class="plan-row-title">只学一个技巧</span>
+              <span class="plan-row-desc">告诉我书名和技巧，标出该读的部分，按基础到掌握排出顺序。</span>
+            </button>
+            <button class="plan-row" id="btn-plan-theme" type="button">
+              <span class="plan-row-title">按主题读几本</span>
+              <span class="plan-row-desc">给我一个领域，列出几本书、它们的关系和阅读顺序。</span>
+            </button>
+          </div>
+        </div>
+
         <ol class="steps">
           <li><b>导入</b>上传书稿，或者只输入书名，由模型出题</li>
           <li><b>择章</b>定题量与难度，选择题和主观题混着来</li>
@@ -879,6 +971,161 @@ dialog::backdrop{background:rgba(32,26,18,.44)}
       </div>
     </section>
 
+
+    <!-- SKILL PLAN FORM -->
+    <section class="view" id="view-plan-skill">
+      <div class="narrow">
+        <div class="sheet">
+          <div class="sheet-head">
+            <div>
+              <p class="kicker">技巧路径</p>
+              <h2>只学一个技巧，怎么读</h2>
+              <p class="meta">先补基础，再上技巧，最后做几道检验。</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-skill-back" type="button">回到首页</button>
+          </div>
+          <form id="skill-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="skill-book">书名</label>
+                <input id="skill-book" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="例如：穷查理宝典">
+              </div>
+              <div class="field">
+                <label for="skill-author">作者（可选）</label>
+                <input id="skill-author" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="例如：彼得·考夫曼">
+              </div>
+            </div>
+            <div class="field">
+              <label for="skill-skill">想学什么技巧</label>
+              <input id="skill-skill" type="text" maxlength="90" autocomplete="off" placeholder="例如：用多元思维模型做投资判断">
+            </div>
+            <div class="field">
+              <label id="lbl-skill-level">我的基础</label>
+              <div class="seg" id="seg-skill-level" role="group" aria-labelledby="lbl-skill-level">
+                <button type="button" data-v="beginner" aria-pressed="true">完全没接触</button>
+                <button type="button" data-v="some" aria-pressed="false">有一点基础</button>
+                <button type="button" data-v="review" aria-pressed="false">想系统复习</button>
+              </div>
+            </div>
+            <p class="plan-note">模型会凭它对这本书的了解规划。不同版本的章节名可能对不上，读的时候以目录为准；不确定的章节名会标出来。</p>
+            <div class="api-warn" id="skill-api-warn" hidden>
+              还没有配置模型接口。生成路径要用模型。
+              <button class="link" id="btn-skill-api" type="button">现在设置</button>
+            </div>
+            <div class="gen-panel" id="skill-loading" hidden aria-live="polite">
+              <div class="gen-status"><span>正在整理阅读路径</span><span>一次调用</span></div>
+              <div class="line-load" aria-hidden="true"><span></span></div>
+              <p class="gen-error" id="skill-error" hidden></p>
+            </div>
+            <p class="form-msg" id="skill-form-msg" hidden role="status"></p>
+            <div class="sheet-foot">
+              <div class="foot-right">
+                <span class="quiz-note">一次调用</span>
+                <button class="btn btn-primary" id="btn-skill-submit" type="submit">生成阅读路径</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILL RESULT -->
+    <section class="view" id="view-plan-skill-result">
+      <div class="narrow">
+        <div class="sheet">
+          <div class="sheet-head">
+            <div>
+              <p class="kicker">阅读路径</p>
+              <h2 id="skill-result-title">先读这些，再学技巧。</h2>
+              <p class="meta" id="skill-result-meta"></p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-skill-download" type="button">下载 Markdown</button>
+          </div>
+          <div id="skill-result-body"></div>
+          <div class="sheet-foot">
+            <button class="btn btn-ghost" id="btn-skill-again" type="button">重新规划</button>
+            <div class="foot-right">
+              <button class="btn btn-ghost" id="btn-skill-home" type="button">回到首页</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME PLAN FORM -->
+    <section class="view" id="view-plan-theme">
+      <div class="narrow">
+        <div class="sheet">
+          <div class="sheet-head">
+            <div>
+              <p class="kicker">主题阅读</p>
+              <h2>一个领域，先读哪几本</h2>
+              <p class="meta">列出几本书，说明它们的关系和顺序，再标出重点部分。</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-theme-back" type="button">回到首页</button>
+          </div>
+          <form id="theme-form" novalidate>
+            <div class="field">
+              <label for="theme-field">领域或主题</label>
+              <input id="theme-field" type="text" maxlength="60" autocomplete="off" placeholder="例如：行为经济学">
+            </div>
+            <div class="field">
+              <label for="theme-goal">想用它做什么（可选）</label>
+              <input id="theme-goal" type="text" maxlength="120" autocomplete="off" placeholder="例如：看懂政策讨论，或者用到产品设计里">
+            </div>
+            <div class="field">
+              <label id="lbl-theme-level">我的基础</label>
+              <div class="seg" id="seg-theme-level" role="group" aria-labelledby="lbl-theme-level">
+                <button type="button" data-v="beginner" aria-pressed="true">完全新手</button>
+                <button type="button" data-v="some" aria-pressed="false">有一点基础</button>
+                <button type="button" data-v="deep" aria-pressed="false">想读深一点</button>
+              </div>
+            </div>
+            <p class="plan-note">推荐依据是模型对这个领域的了解，不是实时检索。书名、作者和章节名可能有版本差异，买书或借书前先核对目录。</p>
+            <div class="api-warn" id="theme-api-warn" hidden>
+              还没有配置模型接口。生成书单要用模型。
+              <button class="link" id="btn-theme-api" type="button">现在设置</button>
+            </div>
+            <div class="gen-panel" id="theme-loading" hidden aria-live="polite">
+              <div class="gen-status"><span>正在整理主题书单</span><span>一次调用</span></div>
+              <div class="line-load" aria-hidden="true"><span></span></div>
+              <p class="gen-error" id="theme-error" hidden></p>
+            </div>
+            <p class="form-msg" id="theme-form-msg" hidden role="status"></p>
+            <div class="sheet-foot">
+              <div class="foot-right">
+                <span class="quiz-note">一次调用</span>
+                <button class="btn btn-primary" id="btn-theme-submit" type="submit">列出主题书单</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME RESULT -->
+    <section class="view" id="view-plan-theme-result">
+      <div class="narrow">
+        <div class="sheet">
+          <div class="sheet-head">
+            <div>
+              <p class="kicker">主题书单</p>
+              <h2 id="theme-result-title">按这个顺序读。</h2>
+              <p class="meta" id="theme-result-meta"></p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-theme-download" type="button">下载 Markdown</button>
+          </div>
+          <div id="theme-result-body"></div>
+          <div class="sheet-foot">
+            <button class="btn btn-ghost" id="btn-theme-again" type="button">重新规划</button>
+            <div class="foot-right">
+              <button class="btn btn-ghost" id="btn-theme-home" type="button">回到首页</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 </div>
 
@@ -977,7 +1224,12 @@ const state = {
   settings: { count: 8, mix: 'mixed', level: 'core' },
   quiz: null,
   wrong: [],
-  busy: false
+  busy: false,
+  planSkill: null,
+  planTheme: null,
+  planBusy: false,
+  skillLevel: 'beginner',
+  themeLevel: 'beginner'
 };
 
 /* ---------- basics ---------- */
@@ -987,12 +1239,22 @@ function showView(name) {
   state.view = name;
   if (name !== 'wrong') state.returnToQuiz = false;
   $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + name));
-  $('#btn-change-book').hidden = !state.book || name === 'chapters';
+  $('#btn-change-book').hidden = !state.book || name === 'chapters' || name.indexOf('plan-') === 0;
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (name === 'chapters') renderChapters();
   if (name === 'setup') renderSetup();
   if (name === 'summary') renderSummary();
   if (name === 'wrong') renderWrong();
+  if (name === 'plan-skill') {
+    updatePlanWarnings();
+    if (state.book) {
+      if (!$('#skill-book').value) $('#skill-book').value = state.book.title || '';
+      if (!$('#skill-author').value && state.book.author) $('#skill-author').value = state.book.author;
+    }
+  }
+  if (name === 'plan-theme') updatePlanWarnings();
+  if (name === 'plan-skill-result') renderSkillResult();
+  if (name === 'plan-theme-result') renderThemeResult();
   const h = document.querySelector('#view-' + name + ' h2');
   if (h) {
     h.setAttribute('tabindex', '-1');
@@ -1037,6 +1299,7 @@ function updateApiChip() {
   $('#api-chip-text').textContent = set ? `${label} · ${state.config.model}` : '接口未设置';
   const warn = $('#api-warn');
   if (warn) warn.hidden = set || state.view !== 'setup';
+  updatePlanWarnings();
 }
 
 function friendlyError(err) {
@@ -2478,6 +2741,428 @@ function renderWrong() {
   });
 }
 
+/* ---------- reading plans ---------- */
+
+const SKILL_LEVELS = {
+  beginner: '完全没接触过这个技巧',
+  some: '有一点基础，但不成体系',
+  review: '学过，想系统复习'
+};
+const THEME_LEVELS = {
+  beginner: '完全新手',
+  some: '读过一点相关的东西',
+  deep: '想读深一点'
+};
+
+const stripBookBrackets = (v) => String(v == null ? '' : v).trim().replace(/^《\s*/, '').replace(/\s*》$/, '').trim();
+
+function clip(v, n = 600) {
+  const s = String(v == null ? '' : v).trim();
+  return s.length > n ? s.slice(0, n) + '…' : s;
+}
+
+function listOf(v, max = 10) {
+  let arr;
+  if (Array.isArray(v)) arr = v;
+  else if (typeof v === 'string') arr = v.split(/[；;\n]/);
+  else arr = [];
+  return arr.map((x) => {
+    if (x && typeof x === 'object') return clip(x.text || x.part || x.title || x.need || '', 300);
+    return clip(x, 300);
+  }).filter(Boolean).slice(0, max);
+}
+
+function updatePlanWarnings() {
+  const has = !!state.config.key;
+  const s = $('#skill-api-warn');
+  if (s) s.hidden = has;
+  const t = $('#theme-api-warn');
+  if (t) t.hidden = has;
+}
+
+function setFormMsg(id, text, kind) {
+  const el = $(id);
+  if (!el) return;
+  if (!text) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.dataset.kind = kind || 'error';
+  el.textContent = text;
+}
+
+function wireSeg(id, key) {
+  const box = $('#' + id);
+  if (!box) return;
+  $$('button', box).forEach((b) => {
+    b.addEventListener('click', () => {
+      state[key] = b.dataset.v;
+      $$('button', box).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    });
+  });
+}
+
+function skillPlanPrompt(book, author, skill, level) {
+  return `你在帮一位读者规划一本书的技巧学习路径。读者不想通读全书，只想学会一个技巧，但必须从基础补起，不能直接跳到技巧部分。
+书名：《${book}》
+${author ? '作者：' + author : '作者：没有提供'}
+想学的技巧：${skill}
+读者基础：${SKILL_LEVELS[level] || '没有说明'}
+
+要求：
+1. 先判断学会这个技巧需要哪些前置概念，并指出书里哪一部分打基础。
+2. 阅读顺序至少 3 步，必须从基础到技巧再到练习，不能只给技巧那一章，也不能跳过基础。
+3. 每一步只读必要的部分；说明是精读、略读还是查阅，读它是为了什么，重点关注什么，估计要多久。
+4. 明确列出可以跳过的章节或部分，帮读者省时间。
+5. 给出 2 到 3 个检验是否掌握的练习或自测问题。
+6. 如果书里缺少某个必要基础，直接指出来，不要假装书里有。
+7. 章节名按你确定的常见版本给出；不确定的地方用内容主题描述，不写具体章号，并在 warnings 里说明，不要编造不存在的章节。
+8. 只输出 JSON，不要解释，不要 Markdown 代码块。
+JSON 结构：
+{"skill_summary":"...","total_time":"约 5 小时","warnings":["..."],"prerequisites":[{"need":"...","where":"...","why":"..."}],"path":[{"order":1,"part":"...","mode":"精读","focus":"...","why":"...","time":"..."}],"skip":["..."],"check":["..."]}`;
+}
+
+function themePlanPrompt(field, goal, level) {
+  return `你在为一位读者做主题阅读规划。读者想系统入门一个领域，不想随便读完一本就停，也不想一开始就读最难的。
+领域或主题：${field}
+目标：${goal || '没有特别说明，按系统入门处理'}
+基础：${THEME_LEVELS[level] || '没有说明'}
+
+要求：
+1. 推荐 3 到 5 本你确实了解的书，不要编造书名或作者。
+2. 说明每本书的角色（入门/核心/进阶/实践/补充）、为什么读、和前后书的关系。
+3. 给出明确的阅读顺序，从入门到进阶，并解释为什么这样排。
+4. 每本书列出重点部分（必须读）和次要部分（可以略读或先跳过）；章节名不确定时用内容主题描述，并在 warnings 里说明，不要编造章号。
+5. 给出每本书的预计阅读时间，以及整个主题的总时间。
+6. 如果有这个领域很重要、但这些书没覆盖的内容，列在 gaps 里。
+只输出 JSON，不要解释，不要 Markdown 代码块。
+JSON 结构：
+{"field":"...","overview":"...","total_time":"约 30 小时","warnings":["..."],"books":[{"order":1,"title":"...","author":"...","role":"入门","why":"...","relation":"...","key_parts":["..."],"secondary_parts":["..."],"time":"8 小时"}],"order_reason":"...","gaps":["..."]}`;
+}
+
+function normalizeSkillPlan(data, ctx) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('模型返回的格式不对，重试一次。');
+  const rawPath = Array.isArray(data.path) ? data.path
+    : (Array.isArray(data.reading_path) ? data.reading_path
+      : (Array.isArray(data.steps) ? data.steps : []));
+  const path = rawPath.map((x, i) => {
+    const rawMode = String(x.mode || '').trim();
+    let mode = '精读';
+    if (/略/.test(rawMode)) mode = '略读';
+    else if (/查/.test(rawMode)) mode = '查阅';
+    else if (/精/.test(rawMode)) mode = '精读';
+    return {
+      order: i + 1,
+      part: clip(x.part || x.chapter || x.section || x.title, 120),
+      mode,
+      focus: clip(x.focus || x.what || x.key_point, 300),
+      why: clip(x.why || x.reason, 300),
+      time: clip(x.time, 40)
+    };
+  }).filter((x) => x.part);
+  if (path.length < 2) throw new Error('模型没有给出完整的阅读路径，重试一次。');
+
+  const rawPrereq = Array.isArray(data.prerequisites) ? data.prerequisites
+    : (Array.isArray(data.foundation) ? data.foundation
+      : (typeof data.prerequisites === 'string' ? [data.prerequisites] : []));
+  const prerequisites = rawPrereq.map((p) => {
+    if (typeof p === 'string') return { need: clip(p, 160), where: '', why: '' };
+    if (!p || typeof p !== 'object') return { need: '', where: '', why: '' };
+    return {
+      need: clip(p.need || p.title || p.text, 160),
+      where: clip(p.where || p.part || p.chapter, 120),
+      why: clip(p.why || p.reason, 260)
+    };
+  }).filter((p) => p.need);
+
+  return {
+    book: ctx.book,
+    skill: ctx.skill,
+    summary: clip(data.skill_summary || data.summary, 700),
+    totalTime: clip(data.total_time || data.time, 40),
+    warnings: listOf(data.warnings, 5),
+    prerequisites,
+    path,
+    skip: listOf(data.skip || data.skip_parts, 12),
+    check: listOf(data.check || data.checks || data.practice, 8)
+  };
+}
+
+function normalizeThemePlan(data, ctx) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('模型返回的格式不对，重试一次。');
+  const raw = Array.isArray(data.books) ? data.books : (Array.isArray(data.list) ? data.list : []);
+  const books = raw.slice(0, 6).map((b, i) => {
+    if (typeof b === 'string') {
+      return { order: i + 1, title: clip(b, 80), author: '', role: '补充', why: '', relation: '', key: [], secondary: [], time: '' };
+    }
+    if (!b || typeof b !== 'object') return null;
+    return {
+      order: i + 1,
+      title: clip(b.title || b.name, 80),
+      author: clip(b.author, 60),
+      role: clip(b.role || b.level || '补充', 20),
+      why: clip(b.why || b.reason, 400),
+      relation: clip(b.relation || b.link, 300),
+      key: listOf(b.key_parts || b.must_read, 6),
+      secondary: listOf(b.secondary_parts || b.optional || b.skim, 6),
+      time: clip(b.time, 40)
+    };
+  }).filter((b) => b && b.title);
+  if (books.length < 2) throw new Error('模型没有给出足够的书目，重试一次。');
+  return {
+    field: ctx.field,
+    overview: clip(data.overview, 700),
+    totalTime: clip(data.total_time, 40),
+    warnings: listOf(data.warnings, 5),
+    books,
+    orderReason: clip(data.order_reason || data.orderReason, 600),
+    gaps: listOf(data.gaps, 6)
+  };
+}
+
+async function generateSkillPlan(e) {
+  if (e) e.preventDefault();
+  if (state.planBusy) return;
+  setFormMsg('#skill-form-msg', '');
+  $('#skill-error').hidden = true;
+  const book = stripBookBrackets($('#skill-book').value);
+  const author = $('#skill-author').value.trim();
+  const skill = $('#skill-skill').value.trim();
+  if (!book) { setFormMsg('#skill-form-msg', '先写书名。'); $('#skill-book').focus(); return; }
+  if (!skill) { setFormMsg('#skill-form-msg', '写一下你想学的技巧。'); $('#skill-skill').focus(); return; }
+  if (!state.config.key) { openSettings('生成阅读路径要用模型，先填一个 API Key。'); return; }
+
+  state.planBusy = true;
+  const btn = $('#btn-skill-submit');
+  btn.disabled = true;
+  btn.textContent = '生成中';
+  const panel = $('#skill-loading');
+  panel.hidden = false;
+  let ok = false;
+  try {
+    const raw = await callModel(
+      [{ role: 'user', content: skillPlanPrompt(book, author, skill, state.skillLevel) }],
+      {
+        system: '你是一位严谨的读书规划师。你只推荐你确实了解的书和章节，不编造。你只输出 JSON。',
+        maxTokens: 4000,
+        temperature: 0.5
+      }
+    );
+    state.skillPlan = normalizeSkillPlan(parseJsonLoose(raw), { book, skill });
+    ok = true;
+    showView('plan-skill-result');
+    toast('阅读路径整理好了');
+  } catch (err) {
+    console.error(err);
+    const errBox = $('#skill-error');
+    errBox.hidden = false;
+    errBox.textContent = friendlyError(err);
+  } finally {
+    state.planBusy = false;
+    btn.disabled = false;
+    btn.textContent = '生成阅读路径';
+    if (ok) panel.hidden = true;
+  }
+}
+
+async function generateThemePlan(e) {
+  if (e) e.preventDefault();
+  if (state.planBusy) return;
+  setFormMsg('#theme-form-msg', '');
+  $('#theme-error').hidden = true;
+  const field = $('#theme-field').value.trim();
+  const goal = $('#theme-goal').value.trim();
+  if (!field) { setFormMsg('#theme-form-msg', '先写一个领域或主题。'); $('#theme-field').focus(); return; }
+  if (!state.config.key) { openSettings('生成主题书单要用模型，先填一个 API Key。'); return; }
+
+  state.planBusy = true;
+  const btn = $('#btn-theme-submit');
+  btn.disabled = true;
+  btn.textContent = '生成中';
+  const panel = $('#theme-loading');
+  panel.hidden = false;
+  let ok = false;
+  try {
+    const raw = await callModel(
+      [{ role: 'user', content: themePlanPrompt(field, goal, state.themeLevel) }],
+      {
+        system: '你是一位严谨的读书规划师。你只推荐你确实了解的书，不编造书名或作者。你只输出 JSON。',
+        maxTokens: 4000,
+        temperature: 0.5
+      }
+    );
+    state.themePlan = normalizeThemePlan(parseJsonLoose(raw), { field });
+    ok = true;
+    showView('plan-theme-result');
+    toast('主题书单整理好了');
+  } catch (err) {
+    console.error(err);
+    const errBox = $('#theme-error');
+    errBox.hidden = false;
+    errBox.textContent = friendlyError(err);
+  } finally {
+    state.planBusy = false;
+    btn.disabled = false;
+    btn.textContent = '列出主题书单';
+    if (ok) panel.hidden = true;
+  }
+}
+
+function renderSkillResult() {
+  const d = state.skillPlan;
+  if (!d) return;
+  $('#skill-result-meta').textContent = `《${d.book}》 · ${d.skill}` + (d.totalTime ? ` · ${d.totalTime}` : '');
+  let html = '';
+  if (d.summary) html += `<p class="plan-lede">${esc(d.summary)}</p>`;
+
+  if (d.prerequisites.length) {
+    html += `<section class="plan-section"><h3>先补这些基础 <span class="sub">不跳过</span></h3><ul class="prereq-list">` +
+      d.prerequisites.map((p) => `<li>
+        <div><div class="prereq-need">${esc(p.need)}</div>${p.why ? `<div class="prereq-why">${esc(p.why)}</div>` : ''}</div>
+        <div class="prereq-where">${p.where ? '先读：' + esc(p.where) : '位置未标注'}</div>
+      </li>`).join('') + '</ul></section>';
+  }
+
+  html += `<section class="plan-section"><h3>阅读顺序 <span class="sub">从基础到技巧</span></h3><ol class="path-list">` +
+    d.path.map((s) => `<li class="path-step">
+      <span class="step-num" aria-hidden="true">${String(s.order).padStart(2, '0')}</span>
+      <div>
+        <div class="step-head"><h4 class="step-part">${esc(s.part)}</h4><span class="step-tags"><span class="tag">${esc(s.mode)}</span>${s.time ? `<span>${esc(s.time)}</span>` : ''}</span></div>
+        ${s.why ? `<p class="step-why">${esc(s.why)}</p>` : ''}
+        ${s.focus ? `<p class="step-focus"><span>重点</span>${esc(s.focus)}</p>` : ''}
+      </div>
+    </li>`).join('') + '</ol></section>';
+
+  if (d.skip.length) {
+    html += `<section class="plan-section"><h3>可以跳过</h3><ul class="plain-list">${d.skip.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  }
+  if (d.check.length) {
+    html += `<section class="plan-section"><h3>学完怎么检验</h3><ul class="plain-list">${d.check.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  }
+  const notes = d.warnings.concat(['章节名按常见版本给出，不同版本可能对不上；读的时候以书的目录为准。']);
+  html += `<p class="plan-warning"><b>说明</b>：${notes.map(esc).join(' ')}</p>`;
+  $('#skill-result-body').innerHTML = html;
+}
+
+function renderThemeResult() {
+  const d = state.themePlan;
+  if (!d) return;
+  $('#theme-result-meta').textContent = `${d.field} · ${d.books.length} 本` + (d.totalTime ? ` · ${d.totalTime}` : '');
+  let html = '';
+  if (d.overview) html += `<p class="plan-lede">${esc(d.overview)}</p>`;
+
+  html += `<section class="plan-section"><h3>阅读顺序 <span class="sub">从入门到进阶</span></h3><ol class="book-list">` +
+    d.books.map((b) => `<li class="book-item">
+      <span class="book-num" aria-hidden="true">${String(b.order).padStart(2, '0')}</span>
+      <div>
+        <div class="book-head"><h4 class="book-title">${esc(b.title)}</h4><span class="tag book-role">${esc(b.role)}</span></div>
+        <p class="book-author">${esc(b.author || '作者未标注')}${b.time ? ` · ${esc(b.time)}` : ''}</p>
+        ${b.why ? `<p class="book-why">${esc(b.why)}</p>` : ''}
+        ${b.relation ? `<p class="book-rel">${esc(b.relation)}</p>` : ''}
+        ${b.key.length || b.secondary.length ? `<div class="book-parts">
+          <div><h5 class="key">重点读</h5><ul>${b.key.length ? b.key.map((x) => `<li>${esc(x)}</li>`).join('') : '<li>没有特别标注</li>'}</ul></div>
+          <div><h5>可以略读</h5><ul>${b.secondary.length ? b.secondary.map((x) => `<li>${esc(x)}</li>`).join('') : '<li>没有特别标注</li>'}</ul></div>
+        </div>` : ''}
+        <button class="link book-cta" type="button" data-title="${esc(b.title)}" data-author="${esc(b.author)}">用这本书出题</button>
+      </div>
+    </li>`).join('') + '</ol></section>';
+
+  if (d.orderReason) html += `<section class="plan-section"><h3>为什么这样排</h3><p class="step-why">${esc(d.orderReason)}</p></section>`;
+  if (d.gaps.length) html += `<section class="plan-section"><h3>这些书没覆盖的</h3><ul class="plain-list">${d.gaps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  const notes = d.warnings.concat(['书名、作者和章节名按模型了解给出，可能有版本差异；买书或借书前先核对目录。']);
+  html += `<p class="plan-warning"><b>说明</b>：${notes.map(esc).join(' ')}</p>`;
+  $('#theme-result-body').innerHTML = html;
+}
+
+function safeFileName(s) {
+  return String(s || '读练').replace(/[\\/:*?"<>|\n\r]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 40) || '读练';
+}
+
+function downloadText(filename, text) {
+  const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast('已下载 Markdown');
+}
+
+function downloadSkillPlan() {
+  const d = state.skillPlan;
+  if (!d) return;
+  const lines = [];
+  lines.push(`# 技巧阅读路径：${d.book} / ${d.skill}`, '');
+  if (d.summary) lines.push(d.summary, '');
+  if (d.totalTime) lines.push(`总时间：${d.totalTime}`, '');
+  if (d.prerequisites.length) {
+    lines.push('## 先补这些基础', '');
+    d.prerequisites.forEach((p) => {
+      lines.push(`- **${p.need}**${p.where ? `（先读：${p.where}）` : ''}${p.why ? `：${p.why}` : ''}`);
+    });
+    lines.push('');
+  }
+  lines.push('## 阅读顺序', '');
+  d.path.forEach((s, i) => {
+    lines.push(`### ${i + 1}. ${s.part}`);
+    lines.push(`- 方式：${s.mode}${s.time ? `，${s.time}` : ''}`);
+    if (s.why) lines.push(`- 为什么读：${s.why}`);
+    if (s.focus) lines.push(`- 重点关注：${s.focus}`);
+    lines.push('');
+  });
+  if (d.skip.length) { lines.push('## 可以跳过', ''); d.skip.forEach((x) => lines.push(`- ${x}`)); lines.push(''); }
+  if (d.check.length) { lines.push('## 学完怎么检验', ''); d.check.forEach((x) => lines.push(`- ${x}`)); lines.push(''); }
+  const notes = d.warnings.concat(['章节名按常见版本给出，不同版本可能对不上，以书的目录为准。']);
+  lines.push('## 说明', '', notes.map((x) => `- ${x}`).join('\n'));
+  downloadText(`读练-技巧路径-${safeFileName(d.book)}.md`, lines.join('\n'));
+}
+
+function downloadThemePlan() {
+  const d = state.themePlan;
+  if (!d) return;
+  const lines = [];
+  lines.push(`# 主题阅读：${d.field}`, '');
+  if (d.overview) lines.push(d.overview, '');
+  if (d.totalTime) lines.push(`总时间：${d.totalTime}`, '');
+  lines.push('## 阅读顺序', '');
+  d.books.forEach((b, i) => {
+    lines.push(`### ${i + 1}. 《${b.title}》${b.author ? ` / ${b.author}` : ''}`);
+    lines.push(`- 角色：${b.role}${b.time ? `，${b.time}` : ''}`);
+    if (b.why) lines.push(`- 为什么读：${b.why}`);
+    if (b.relation) lines.push(`- 和前后书的关系：${b.relation}`);
+    if (b.key.length) lines.push(`- 重点读：${b.key.join('；')}`);
+    if (b.secondary.length) lines.push(`- 可以略读：${b.secondary.join('；')}`);
+    lines.push('');
+  });
+  if (d.orderReason) { lines.push('## 为什么这样排', '', d.orderReason, ''); }
+  if (d.gaps.length) { lines.push('## 这些书没覆盖的', ''); d.gaps.forEach((x) => lines.push(`- ${x}`)); lines.push(''); }
+  const notes = d.warnings.concat(['书名、作者和章节名按模型了解给出，可能有版本差异，买书前先核对目录。']);
+  lines.push('## 说明', '', notes.map((x) => `- ${x}`).join('\n'));
+  downloadText(`读练-主题阅读-${safeFileName(d.field)}.md`, lines.join('\n'));
+}
+
+async function startBookFromPlan(title, author, focus) {
+  if (!title) return;
+  if (state.book || state.quiz) {
+    const ok = await askConfirm('换成这本书出题？', '当前的书、题目和错题本会清空，清空后找不回来。', '换这本');
+    if (!ok) return;
+  }
+  state.book = {
+    title,
+    author: author || '',
+    focus: focus || '',
+    fromTitle: true,
+    chapters: [{ title: '整本书', text: '', selected: true }]
+  };
+  state.wrong = [];
+  state.quiz = null;
+  state.quizBackup = null;
+  state.returnToQuiz = false;
+  document.title = title + ' · 读练';
+  showView('setup');
+}
+
 /* ---------- settings ---------- */
 
 function openSettings(message) {
@@ -2763,6 +3448,8 @@ function init() {
   $('#btn-paste-cancel').addEventListener('click', () => { $('#paste-box').hidden = true; });
   $('#btn-paste-start').addEventListener('click', usePastedText);
   $('#btn-demo').addEventListener('click', startDemo);
+  $('#btn-plan-skill').addEventListener('click', () => showView('plan-skill'));
+  $('#btn-plan-theme').addEventListener('click', () => showView('plan-theme'));
   $$('#entry-seg button').forEach((b) => {
     b.addEventListener('click', () => setEntryMode(b.dataset.mode));
   });
@@ -2845,6 +3532,32 @@ function init() {
 
   /* wrong book */
   $('#btn-wrong-back').addEventListener('click', backFromWrong);
+
+  /* reading plans */
+  $('#btn-skill-back').addEventListener('click', () => showView('home'));
+  $('#btn-skill-again').addEventListener('click', () => showView('plan-skill'));
+  $('#btn-skill-home').addEventListener('click', () => showView('home'));
+  $('#btn-theme-back').addEventListener('click', () => showView('home'));
+  $('#btn-theme-again').addEventListener('click', () => showView('plan-theme'));
+  $('#btn-theme-home').addEventListener('click', () => showView('home'));
+  $('#btn-skill-download').addEventListener('click', downloadSkillPlan);
+  $('#btn-theme-download').addEventListener('click', downloadThemePlan);
+  $('#btn-skill-api').addEventListener('click', () => openSettings('生成阅读路径要用模型，先填一个 API Key。'));
+  $('#btn-theme-api').addEventListener('click', () => openSettings('生成主题书单要用模型，先填一个 API Key。'));
+  $('#skill-form').addEventListener('submit', generateSkillPlan);
+  $('#theme-form').addEventListener('submit', generateThemePlan);
+  wireSeg('seg-skill-level', 'skillLevel');
+  wireSeg('seg-theme-level', 'themeLevel');
+  $('#theme-result-body').addEventListener('click', (e) => {
+    const btn = e.target.closest('.book-cta');
+    if (!btn || !state.themePlan) return;
+    const book = state.themePlan.books.find((b) => b.title === btn.dataset.title);
+    const keys = book && book.key.length
+      ? '，尤其是：' + book.key.slice(0, 3).map((x) => clip(x, 40)).join('、')
+      : '';
+    startBookFromPlan(btn.dataset.title, btn.dataset.author,
+      `主题阅读：${state.themePlan.field}。重点考这本书对这个主题的贡献${keys}。`);
+  });
 
   /* settings */
   $$('#seg-provider button').forEach((b) => {
